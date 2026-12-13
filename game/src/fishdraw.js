@@ -18,12 +18,12 @@ export function drawFishRawa(ctxRawa, worldRawa, fishRawa) {
   const wagRawa = Math.sin(fishRawa.wiggle) * 0.16;
   ctxRawa.save();
   ctxRawa.translate(fishRawa.x, fishRawa.y);
-  drawFishShadowRawa(ctxRawa, lenRawa, hgtRawa, litRawa);
+  if (litRawa >= 0.22) drawFishShadowRawa(ctxRawa, lenRawa, hgtRawa, litRawa);
   ctxRawa.rotate(fishRawa.angle + wagRawa * 0.35);
   if (litRawa > 0.25) drawFishGlowRawa(ctxRawa, lenRawa, speciesRawa, litRawa);
-  const bodyColRawa = mixHexRawa(INK.silhouette, speciesRawa.body, 0.1 + litRawa * 0.9);
-  const bellyColRawa = mixHexRawa("#10293d", speciesRawa.belly, 0.1 + litRawa * 0.9);
-  const finColRawa = mixHexRawa("#0c2233", speciesRawa.fin, 0.1 + litRawa * 0.9);
+  const bodyColRawa = mixHexRawa(INK.silhouette, speciesRawa.body, 0.06 + litRawa * 0.94);
+  const bellyColRawa = mixHexRawa("#10293d", speciesRawa.belly, 0.06 + litRawa * 0.94);
+  const finColRawa = mixHexRawa("#0c2233", speciesRawa.fin, 0.06 + litRawa * 0.94);
   if (speciesRawa.id === "belut") {
     drawEelBodyRawa(ctxRawa, fishRawa, lenRawa, hgtRawa, bodyColRawa, bellyColRawa, litRawa);
   }
@@ -79,6 +79,10 @@ function drawRoundFishRawa(ctxRawa, fishRawa, lenRawa, hgtRawa, bodyColRawa, bel
   ctxRawa.strokeStyle = litRawa > 0.3 ? "rgba(255,246,224,0.9)" : INK.silhouetteRim;
   ctxRawa.lineWidth = 3;
   ctxRawa.stroke();
+  if (litRawa >= 0.22) drawFishDetailRawa(ctxRawa, lenRawa, hgtRawa, finColRawa, speciesRawa, litRawa);
+}
+
+function drawFishDetailRawa(ctxRawa, lenRawa, hgtRawa, finColRawa, speciesRawa, litRawa) {
   ctxRawa.strokeStyle = mixHexRawa(INK.silhouette, speciesRawa.stripe, 0.18 + litRawa * 0.82);
   ctxRawa.lineWidth = 4.4;
   for (let iRawa = 0; iRawa < 3; iRawa += 1) {

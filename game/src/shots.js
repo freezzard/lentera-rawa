@@ -62,13 +62,14 @@ function stageReelRawa(worldRawa) {
   worldRawa.tension = 80;
   worldRawa.holding = true;
   worldRawa.surgeWarn = 0.4;
-  const goldRawa = placeFishRawa(worldRawa, 0, "emas", 598, 428, 2.95, 0.97, 1.3);
+  const goldRawa = placeFishRawa(worldRawa, 0, "emas", 598, 428, 2.95, 0.97, 1.42);
   worldRawa.hooked = goldRawa;
-  worldRawa.hook.x = 598 + Math.cos(2.95) * 50;
-  worldRawa.hook.y = 428 + Math.sin(2.95) * 22 - 6;
+  worldRawa.hook.x = 598 + Math.cos(2.95) * 54;
+  worldRawa.hook.y = 428 + Math.sin(2.95) * 24 - 6;
   worldRawa.reelDist = 220;
   addRippleRawa(worldRawa, 598, 446, true);
   addRippleRawa(worldRawa, 560, 454, true);
+  showBannerRawa(worldRawa, "Senar 80% — siap LEPAS!");
 }
 
 function stageEelRawa(worldRawa) {
@@ -77,7 +78,7 @@ function stageEelRawa(worldRawa) {
   worldRawa.tension = 0;
   worldRawa.hook.x = 668;
   worldRawa.hook.y = 452;
-  const eelRawa = placeFishRawa(worldRawa, 0, "belut", 730, 490, 3.55, 0.92, 1.15);
+  const eelRawa = placeFishRawa(worldRawa, 0, "belut", 730, 490, 3.55, 0.92, 1.3);
   worldRawa.biter = eelRawa;
   worldRawa.biteTimer = 0.8;
   placeFishRawa(worldRawa, 4, "emas", 924, 524, 2.8, 0.03);
@@ -93,7 +94,7 @@ function stageLandedRawa(worldRawa) {
   worldRawa.logValue = 6 * 12 + 3 * 90 + 40;
   worldRawa.score = worldRawa.logValue;
   worldRawa.catches = 10;
-  const goldRawa = placeFishRawa(worldRawa, 0, "emas", 428, 252, 2.4, 0.96, 1.28);
+  const goldRawa = placeFishRawa(worldRawa, 0, "emas", 428, 252, 2.4, 0.96, 1.4);
   worldRawa.landedFish = goldRawa;
   worldRawa.landedT = 0.45;
   worldRawa.hook.x = 428;

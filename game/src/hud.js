@@ -36,7 +36,7 @@ function drawTitleRawa(ctxRawa) {
   ctxRawa.fillText("LENTERA RAWA", RAWA_W / 2, 50);
   ctxRawa.font = "700 17px system-ui, sans-serif";
   ctxRawa.fillStyle = INK.hudText;
-  ctxRawa.fillText("minyak = waktu + cahaya · ikan datang ke cahaya", RAWA_W / 2, 78);
+  ctxRawa.fillText("minyak = waktu + cahaya", RAWA_W / 2, 78);
 }
 
 function drawOilMeterRawa(ctxRawa, worldRawa) {
@@ -128,8 +128,8 @@ function drawTensionBarRawa(ctxRawa, worldRawa) {
 
 function drawCatchLogRawa(ctxRawa, worldRawa) {
   const xRawa = 24;
-  const yRawa = 512;
-  const wRawa = 318;
+  const yRawa = 498;
+  const wRawa = 344;
   plateRawa(ctxRawa, xRawa, yRawa, wRawa, 168);
   ctxRawa.textAlign = "left";
   ctxRawa.font = "900 19px system-ui, sans-serif";
@@ -148,11 +148,11 @@ function drawCatchLogRawa(ctxRawa, worldRawa) {
     ctxRawa.lineTo(xRawa + 5, rowYRawa + 1);
     ctxRawa.closePath();
     ctxRawa.fill();
-    ctxRawa.font = "800 19px system-ui, sans-serif";
+    ctxRawa.font = "800 18px system-ui, sans-serif";
     ctxRawa.fillStyle = INK.hudText;
     ctxRawa.fillText(speciesRawa.name, xRawa + 56, rowYRawa);
     ctxRawa.textAlign = "right";
-    ctxRawa.fillText(`x${worldRawa.log[idRawa]}`, xRawa + 226, rowYRawa);
+    ctxRawa.fillText(`x${worldRawa.log[idRawa]}`, xRawa + 256, rowYRawa);
     ctxRawa.fillStyle = INK.coinGold;
     ctxRawa.fillText(`${worldRawa.log[idRawa] * speciesRawa.value}`, xRawa + wRawa - 16, rowYRawa);
     ctxRawa.textAlign = "left";
@@ -177,11 +177,11 @@ function drawPromptRawa(ctxRawa, worldRawa) {
   if (!textRawa) return;
   ctxRawa.font = "900 25px system-ui, sans-serif";
   const wRawa = ctxRawa.measureText(textRawa).width + 52;
-  const xRawa = (RAWA_W - wRawa) / 2;
+  const xRawa = Math.max(392, (RAWA_W - wRawa) / 2);
   plateRawa(ctxRawa, xRawa, 652, wRawa, 50);
   ctxRawa.textAlign = "center";
   ctxRawa.fillStyle = worldRawa.mode === "bite" || worldRawa.surgeActive > 0 ? "#ffb3ba" : INK.hudText;
-  ctxRawa.fillText(textRawa, RAWA_W / 2, 686);
+  ctxRawa.fillText(textRawa, xRawa + wRawa / 2, 686);
 }
 
 function drawBannerRawa(ctxRawa, worldRawa) {
