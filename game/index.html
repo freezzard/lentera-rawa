@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Rawa — mancing di cahaya lentera</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #060d16; height: 100%; overflow: hidden; }
+  #rawaWrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  #rawaCanvas { width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); display: block; background: #0d1b2a; touch-action: none; cursor: crosshair; }
+</style>
+</head>
+<body>
+<div id="rawaWrap"><canvas id="rawaCanvas" width="1280" height="720"></canvas></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
