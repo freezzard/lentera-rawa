@@ -17,14 +17,14 @@ export function drawBoatSceneRawa(ctxRawa, worldRawa) {
 function drawBoatReflectionRawa(ctxRawa, bobRawa) {
   ctxRawa.fillStyle = "rgba(3,10,17,0.5)";
   ctxRawa.beginPath();
-  ctxRawa.ellipse(BOAT_X + 130, BOAT_Y + 92 + bobRawa * 0.4, 168, 20, 0, 0, Math.PI * 2);
+  ctxRawa.ellipse(BOAT_X + 130, BOAT_Y + 92 + bobRawa * 0.4, 172, 20, 0, 0, Math.PI * 2);
   ctxRawa.fill();
-  ctxRawa.strokeStyle = "rgba(255,209,102,0.35)";
-  ctxRawa.lineWidth = 3;
+  ctxRawa.strokeStyle = "rgba(255,220,140,0.45)";
+  ctxRawa.lineWidth = 3.2;
   for (let iRawa = 0; iRawa < 4; iRawa += 1) {
     ctxRawa.beginPath();
     ctxRawa.moveTo(BOAT_X + 40 + iRawa * 18, BOAT_Y + 104 + iRawa * 11);
-    ctxRawa.lineTo(BOAT_X + 190 - iRawa * 12, BOAT_Y + 104 + iRawa * 11);
+    ctxRawa.lineTo(BOAT_X + 196 - iRawa * 12, BOAT_Y + 104 + iRawa * 11);
     ctxRawa.stroke();
   }
 }
@@ -44,7 +44,7 @@ function drawHullRawa(ctxRawa) {
   ctxRawa.closePath();
   ctxRawa.fill();
   ctxRawa.strokeStyle = INK.boatRim;
-  ctxRawa.lineWidth = 3;
+  ctxRawa.lineWidth = 3.2;
   ctxRawa.stroke();
   ctxRawa.strokeStyle = "rgba(60,34,10,0.65)";
   ctxRawa.lineWidth = 3;
@@ -54,7 +54,7 @@ function drawHullRawa(ctxRawa) {
     ctxRawa.quadraticCurveTo(BOAT_X + 130, BOAT_Y + 54 + plankRawa * 13, BOAT_X + 240, BOAT_Y + 38 + plankRawa * 13);
     ctxRawa.stroke();
   }
-  ctxRawa.fillStyle = "#6e421c";
+  ctxRawa.fillStyle = "#7d4e20";
   ctxRawa.fillRect(BOAT_X + 52, BOAT_Y + 12, 150, 14);
   ctxRawa.strokeStyle = INK.boatRim;
   ctxRawa.lineWidth = 2;
@@ -65,7 +65,7 @@ function drawHullRawa(ctxRawa) {
 function drawCatchBasketRawa(ctxRawa) {
   const basketXRawa = BOAT_X + 34;
   const basketYRawa = BOAT_Y - 6;
-  ctxRawa.fillStyle = "#a9742f";
+  ctxRawa.fillStyle = "#b9823a";
   ctxRawa.beginPath();
   ctxRawa.moveTo(basketXRawa, basketYRawa);
   ctxRawa.lineTo(basketXRawa + 58, basketYRawa);
@@ -90,7 +90,7 @@ function drawFisherRawa(ctxRawa, worldRawa) {
   const leanRawa = worldRawa.mode === "reel" && worldRawa.holding ? 7 : 0;
   const xRawa = FISHER_POS.x + leanRawa;
   const yRawa = FISHER_POS.y;
-  ctxRawa.fillStyle = "#1d3448";
+  ctxRawa.fillStyle = "#24425c";
   ctxRawa.beginPath();
   ctxRawa.ellipse(xRawa - 6, yRawa + 26, 34, 13, 0, 0, Math.PI * 2);
   ctxRawa.fill();
@@ -102,7 +102,7 @@ function drawFisherRawa(ctxRawa, worldRawa) {
   ctxRawa.closePath();
   ctxRawa.fill();
   ctxRawa.strokeStyle = INK.boatRim;
-  ctxRawa.lineWidth = 2.4;
+  ctxRawa.lineWidth = 2.6;
   ctxRawa.stroke();
   ctxRawa.fillStyle = INK.fisherSkin;
   ctxRawa.beginPath();
@@ -149,13 +149,13 @@ function drawLanternRawa(ctxRawa, worldRawa) {
   const swayRawa = Math.sin(worldRawa.time * 1.8) * 4;
   const xRawa = LANTERN_POS.x + swayRawa;
   const yRawa = LANTERN_POS.y;
-  const haloGradRawa = ctxRawa.createRadialGradient(xRawa, yRawa, 4, xRawa, yRawa, 96);
-  haloGradRawa.addColorStop(0, "rgba(255,209,102,0.85)");
-  haloGradRawa.addColorStop(0.4, "rgba(255,183,3,0.38)");
+  const haloGradRawa = ctxRawa.createRadialGradient(xRawa, yRawa, 4, xRawa, yRawa, 110);
+  haloGradRawa.addColorStop(0, "rgba(255,220,140,0.92)");
+  haloGradRawa.addColorStop(0.4, "rgba(255,183,3,0.42)");
   haloGradRawa.addColorStop(1, "rgba(255,183,3,0)");
   ctxRawa.fillStyle = haloGradRawa;
   ctxRawa.beginPath();
-  ctxRawa.arc(xRawa, yRawa, 96, 0, Math.PI * 2);
+  ctxRawa.arc(xRawa, yRawa, 110, 0, Math.PI * 2);
   ctxRawa.fill();
   ctxRawa.fillStyle = "#3a2410";
   ctxRawa.fillRect(xRawa - 17, yRawa - 24, 34, 8);
@@ -180,14 +180,14 @@ function drawLanternRawa(ctxRawa, worldRawa) {
 
 function drawRodAndLineRawa(ctxRawa, worldRawa) {
   const bendRawa = worldRawa.mode === "reel" ? worldRawa.tension * 0.22 : 4;
-  ctxRawa.strokeStyle = "#6e421c";
+  ctxRawa.strokeStyle = "#7d4e20";
   ctxRawa.lineWidth = 6;
   ctxRawa.lineCap = "round";
   ctxRawa.beginPath();
   ctxRawa.moveTo(FISHER_POS.x + 58, FISHER_POS.y - 30);
   ctxRawa.quadraticCurveTo(392, 118 + bendRawa, ROD_TIP.x, ROD_TIP.y + bendRawa);
   ctxRawa.stroke();
-  ctxRawa.strokeStyle = "#a9742f";
+  ctxRawa.strokeStyle = "#c08a44";
   ctxRawa.lineWidth = 2.4;
   ctxRawa.beginPath();
   ctxRawa.moveTo(FISHER_POS.x + 58, FISHER_POS.y - 32);
@@ -205,13 +205,13 @@ function drawRodAndLineRawa(ctxRawa, worldRawa) {
   const sagRawa = worldRawa.mode === "reel" ? Math.max(2, 26 - worldRawa.tension * 0.24) : 34;
   const lineColRawa = tensionColor(worldRawa.tension);
   ctxRawa.strokeStyle = "rgba(6,13,22,0.55)";
-  ctxRawa.lineWidth = 7;
+  ctxRawa.lineWidth = 7.5;
   ctxRawa.beginPath();
   ctxRawa.moveTo(tipXRawa, tipYRawa + 2);
   ctxRawa.quadraticCurveTo((tipXRawa + hookXRawa) / 2, Math.max(tipYRawa, hookYRawa) + sagRawa, hookXRawa, hookYRawa + 2);
   ctxRawa.stroke();
   ctxRawa.strokeStyle = lineColRawa;
-  ctxRawa.lineWidth = 4.5;
+  ctxRawa.lineWidth = 4.8;
   ctxRawa.beginPath();
   ctxRawa.moveTo(tipXRawa, tipYRawa);
   ctxRawa.quadraticCurveTo((tipXRawa + hookXRawa) / 2, Math.max(tipYRawa, hookYRawa) + sagRawa, hookXRawa, hookYRawa);
@@ -224,49 +224,49 @@ function drawBobberRawa(ctxRawa, worldRawa, xRawa, yRawa) {
   if (worldRawa.mode === "reel" || worldRawa.mode === "landed") return;
   ctxRawa.fillStyle = "#ef233c";
   ctxRawa.beginPath();
-  ctxRawa.arc(xRawa, yRawa, 9, Math.PI, Math.PI * 2);
+  ctxRawa.arc(xRawa, yRawa, 9.5, Math.PI, Math.PI * 2);
   ctxRawa.fill();
   ctxRawa.fillStyle = "#ffffff";
   ctxRawa.beginPath();
-  ctxRawa.arc(xRawa, yRawa, 9, 0, Math.PI);
+  ctxRawa.arc(xRawa, yRawa, 9.5, 0, Math.PI);
   ctxRawa.fill();
   ctxRawa.strokeStyle = "#10222f";
   ctxRawa.lineWidth = 2;
   ctxRawa.beginPath();
-  ctxRawa.arc(xRawa, yRawa, 9, 0, Math.PI * 2);
+  ctxRawa.arc(xRawa, yRawa, 9.5, 0, Math.PI * 2);
   ctxRawa.stroke();
 }
 
 function drawPullTargetRawa(ctxRawa, worldRawa, xRawa, yRawa) {
   const pulseRawa = 1 + Math.sin(worldRawa.time * 8) * 0.12;
   ctxRawa.strokeStyle = tensionColor(worldRawa.tension);
-  ctxRawa.lineWidth = 4;
+  ctxRawa.lineWidth = 4.2;
   ctxRawa.beginPath();
-  ctxRawa.arc(xRawa, yRawa, 24 * pulseRawa, 0, Math.PI * 2);
+  ctxRawa.arc(xRawa, yRawa, 25 * pulseRawa, 0, Math.PI * 2);
   ctxRawa.stroke();
   ctxRawa.beginPath();
-  ctxRawa.moveTo(xRawa - 34, yRawa);
-  ctxRawa.lineTo(xRawa - 14, yRawa);
-  ctxRawa.moveTo(xRawa + 14, yRawa);
-  ctxRawa.lineTo(xRawa + 34, yRawa);
-  ctxRawa.moveTo(xRawa, yRawa - 34);
-  ctxRawa.lineTo(xRawa, yRawa - 14);
-  ctxRawa.moveTo(xRawa, yRawa + 14);
-  ctxRawa.lineTo(xRawa, yRawa + 34);
+  ctxRawa.moveTo(xRawa - 35, yRawa);
+  ctxRawa.lineTo(xRawa - 15, yRawa);
+  ctxRawa.moveTo(xRawa + 15, yRawa);
+  ctxRawa.lineTo(xRawa + 35, yRawa);
+  ctxRawa.moveTo(xRawa, yRawa - 35);
+  ctxRawa.lineTo(xRawa, yRawa - 15);
+  ctxRawa.moveTo(xRawa, yRawa + 15);
+  ctxRawa.lineTo(xRawa, yRawa + 35);
   ctxRawa.stroke();
 }
 
 function drawAimMarkerRawa(ctxRawa, worldRawa) {
   const pulseRawa = 1 + Math.sin(worldRawa.time * 5) * 0.1;
   ctxRawa.strokeStyle = INK.lightCore;
-  ctxRawa.lineWidth = 4;
+  ctxRawa.lineWidth = 4.2;
   ctxRawa.setLineDash([10, 8]);
   ctxRawa.beginPath();
-  ctxRawa.ellipse(worldRawa.aim.x, worldRawa.aim.y, 44 * pulseRawa, 18 * pulseRawa, 0, 0, Math.PI * 2);
+  ctxRawa.ellipse(worldRawa.aim.x, worldRawa.aim.y, 46 * pulseRawa, 19 * pulseRawa, 0, 0, Math.PI * 2);
   ctxRawa.stroke();
   ctxRawa.setLineDash([]);
   ctxRawa.fillStyle = INK.lightCore;
   ctxRawa.beginPath();
-  ctxRawa.arc(worldRawa.aim.x, worldRawa.aim.y, 5, 0, Math.PI * 2);
+  ctxRawa.arc(worldRawa.aim.x, worldRawa.aim.y, 5.5, 0, Math.PI * 2);
   ctxRawa.fill();
 }

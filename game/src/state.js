@@ -1,5 +1,5 @@
 // Keadaan malam Lentera Rawa: minyak, cahaya, ikan, senar, log.
-import { LIGHT_CENTER, lightRadiusForOil } from "./palette.js";
+import { LIGHT_CENTER, ROD_TIP, lightRadiusForOil } from "./palette.js";
 import { makeRngRawa, clampRawa, distRawa } from "./rng.js";
 import { pickSpeciesRawa } from "./species.js";
 
@@ -20,8 +20,8 @@ export function createWorldRawa(seedRawa) {
     logValue: 0,
     bestCatch: 0,
     aim: { x: 700, y: 470 },
-    hook: { x: 478, y: 142, vx: 0, vy: 0 },
-    castFrom: { x: 478, y: 142 },
+    hook: { x: ROD_TIP.x, y: ROD_TIP.y, vx: 0, vy: 0 },
+    castFrom: { x: ROD_TIP.x, y: ROD_TIP.y },
     castTo: { x: 700, y: 470 },
     castT: 0,
     tension: 0,
@@ -47,16 +47,18 @@ export function createWorldRawa(seedRawa) {
     surgeNext: 2,
     shotFreeze: false,
     over: false,
+    paused: false,
+    showHelp: false,
   };
-  for (let iRawa = 0; iRawa < 46; iRawa += 1) {
+  for (let iRawa = 0; iRawa < 52; iRawa += 1) {
     worldRawa.reeds.push({
       x: rngRawa.range(-20, 1300),
-      h: rngRawa.range(46, 128),
+      h: rngRawa.range(46, 132),
       lean: rngRawa.range(-14, 14),
       layer: rngRawa.next(),
     });
   }
-  for (let iRawa = 0; iRawa < 26; iRawa += 1) {
+  for (let iRawa = 0; iRawa < 30; iRawa += 1) {
     worldRawa.fireflies.push({
       x: rngRawa.range(40, 1240),
       y: rngRawa.range(60, 300),
@@ -87,7 +89,7 @@ export function spawnFishRawa(worldRawa, anywhereRawa) {
     fleeT: 0,
     interest: 0,
     lit: 0,
-    scale: rngRawa.range(0.9, 1.12),
+    scale: rngRawa.range(0.92, 1.14),
   };
 }
 
@@ -102,7 +104,7 @@ export function litFactorRawa(worldRawa, xRawa, yRawa) {
 }
 
 export function addRippleRawa(worldRawa, xRawa, yRawa, bigRawa) {
-  worldRawa.ripples.push({ x: xRawa, y: yRawa, r: bigRawa ? 10 : 5, alpha: 0.85, big: bigRawa });
+  worldRawa.ripples.push({ x: xRawa, y: yRawa, r: bigRawa ? 10 : 5, alpha: 0.9, big: bigRawa });
   if (worldRawa.ripples.length > 40) worldRawa.ripples.splice(0, worldRawa.ripples.length - 40);
 }
 

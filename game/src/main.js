@@ -16,11 +16,18 @@ const seedRawa = Number(paramsRawa.get("seed") || 20261213);
 const shotRawa = paramsRawa.get("shot");
 const worldRefRawa = { current: createWorldRawa(seedRawa) };
 if (shotRawa) stageShotRawa(worldRefRawa.current, shotRawa);
+if (paramsRawa.get("help") === "1") worldRefRawa.current.showHelp = true;
 
 function restartRawa() {
   worldRefRawa.current = createWorldRawa(seedRawa + Math.floor(Math.random() * 100000));
 }
 attachInputRawa(canvasRawa, worldRefRawa, restartRawa);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !worldRefRawa.current.shotFreeze) {
+    worldRefRawa.current.paused = true;
+  }
+});
 
 function renderRawa() {
   const worldRawa = worldRefRawa.current;
@@ -34,9 +41,9 @@ function renderRawa() {
 let lastStampRawa = performance.now();
 function frameRawa(stampRawa) {
   const worldRawa = worldRefRawa.current;
-  const dtRawa = Math.min(0.05, (stampRawa - lastStampRawa) / 1000);
+  const dtRawa = Math.min(0.05, Math.max(0, (stampRawa - lastStampRawa) / 1000));
   lastStampRawa = stampRawa;
-  if (!worldRawa.shotFreeze) {
+  if (!worldRawa.shotFreeze && !worldRawa.paused) {
     updateWorldRawa(worldRawa, dtRawa);
     updateFishRawa(worldRawa, dtRawa);
   }

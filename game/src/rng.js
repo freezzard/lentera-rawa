@@ -14,6 +14,17 @@ export function makeRngRawa(seedRawa) {
     int: (loRawa, hiRawa) => Math.floor(loRawa + nextRawa() * (hiRawa - loRawa + 1)),
     pick: (listRawa) => listRawa[Math.floor(nextRawa() * listRawa.length)],
     chance: (probRawa) => nextRawa() < probRawa,
+    sign: () => (nextRawa() < 0.5 ? -1 : 1),
+    shuffle: (listRawa) => {
+      const copyRawa = [...listRawa];
+      for (let iRawa = copyRawa.length - 1; iRawa > 0; iRawa -= 1) {
+        const jRawa = Math.floor(nextRawa() * (iRawa + 1));
+        const tmpRawa = copyRawa[iRawa];
+        copyRawa[iRawa] = copyRawa[jRawa];
+        copyRawa[jRawa] = tmpRawa;
+      }
+      return copyRawa;
+    },
   };
 }
 
@@ -41,4 +52,17 @@ export function angleLerpRawa(aRawa, bRawa, fracRawa) {
 export function easeOutRawa(fracRawa) {
   const invRawa = 1 - clampRawa(fracRawa, 0, 1);
   return 1 - invRawa * invRawa * invRawa;
+}
+
+export function smoothstepRawa(fracRawa) {
+  const tRawa = clampRawa(fracRawa, 0, 1);
+  return tRawa * tRawa * (3 - 2 * tRawa);
+}
+
+export function pulseRawa(timeRawa, rateRawa, phaseRawa) {
+  return 0.5 + 0.5 * Math.sin(timeRawa * rateRawa + phaseRawa);
+}
+
+export function formatCoinsRawa(valueRawa) {
+  return `${Math.round(valueRawa)} koin`;
 }

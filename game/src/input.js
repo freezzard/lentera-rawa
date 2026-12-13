@@ -9,7 +9,7 @@ export function attachInputRawa(canvasRawa, worldRefRawa, onRestartRawa) {
     if (worldRawa.holding) return;
     worldRawa.holding = true;
     worldRawa.pressEdge = true;
-    if (worldRawa.mode === "aim") startCastRawa(worldRawa);
+    if (worldRawa.mode === "aim" && !worldRawa.paused) startCastRawa(worldRawa);
   };
   const releaseRawa = () => {
     const worldRawa = worldRefRawa.current;
@@ -39,6 +39,8 @@ export function attachInputRawa(canvasRawa, worldRefRawa, onRestartRawa) {
       pressRawa();
     }
     if (eventRawa.code === "KeyR") onRestartRawa();
+    if (eventRawa.code === "KeyP") worldRawa.paused = !worldRawa.paused;
+    if (eventRawa.code === "KeyH") worldRawa.showHelp = !worldRawa.showHelp;
     const stepRawa = 26;
     if (eventRawa.code === "ArrowLeft" || eventRawa.code === "KeyA") worldRawa.aim.x = clampRawa(worldRawa.aim.x - stepRawa, 380, 1180);
     if (eventRawa.code === "ArrowRight" || eventRawa.code === "KeyD") worldRawa.aim.x = clampRawa(worldRawa.aim.x + stepRawa, 380, 1180);

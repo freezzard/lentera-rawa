@@ -1,5 +1,5 @@
 // Satu aksi tarik-tahan-lepas: tahan menggulung, lepas meredakan senar.
-import { ROD_TIP, LIGHT_CENTER } from "./palette.js";
+import { ROD_TIP } from "./palette.js";
 import { clampRawa, distRawa, easeOutRawa } from "./rng.js";
 import { speciesByIdRawa } from "./species.js";
 import { addRippleRawa, addSplashRawa, showBannerRawa, OIL_DRAIN_PER_SEC } from "./state.js";
@@ -149,8 +149,8 @@ function updateReelRawa(worldRawa, dtRawa) {
   fishRawa.y = boatPointRawa.y + Math.sin(awayAngleRawa) * worldRawa.reelDist + swayRawa * dtRawa * 8;
   fishRawa.y = clampRawa(fishRawa.y, 292, 676);
   fishRawa.angle = awayAngleRawa + Math.PI + Math.sin(worldRawa.time * 9) * 0.24;
-  worldRawa.hook.x = fishRawa.x - Math.cos(fishRawa.angle) * speciesRawa.length * 0.42;
-  worldRawa.hook.y = fishRawa.y - 8;
+  worldRawa.hook.x = fishRawa.x + Math.cos(fishRawa.angle) * speciesRawa.length * 0.44;
+  worldRawa.hook.y = fishRawa.y + Math.sin(fishRawa.angle) * speciesRawa.length * 0.2 - 6;
   if (worldRawa.rng.chance(dtRawa * 7)) addRippleRawa(worldRawa, fishRawa.x, fishRawa.y + 12, surgingRawa);
   if (worldRawa.tension >= 100) {
     worldRawa.mode = "snapped";
@@ -161,9 +161,7 @@ function updateReelRawa(worldRawa, dtRawa) {
     showBannerRawa(worldRawa, "Senar putus! Terlalu tegang.");
     return;
   }
-  if (worldRawa.reelDist <= 92) {
-    landFishRawa(worldRawa, fishRawa);
-  }
+  if (worldRawa.reelDist <= 92) landFishRawa(worldRawa, fishRawa);
 }
 
 function landFishRawa(worldRawa, fishRawa) {
@@ -228,8 +226,4 @@ export function promptForModeRawa(worldRawa) {
   if (worldRawa.mode === "snapped") return "Senar putus. Lempar lagi.";
   if (worldRawa.mode === "over") return "Tekan R untuk malam baru";
   return "";
-}
-
-export function lightCenterForReelRawa() {
-  return LIGHT_CENTER;
 }

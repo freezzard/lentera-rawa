@@ -4,10 +4,12 @@ export const SPECIES_RAWA = {
   kecil: {
     id: "kecil",
     name: "Ikan Kecil",
-    length: 54,
-    height: 24,
+    note: "cepat, murah, jinak",
+    flavor: "Perak kecil yang selalu penasaran pada cahaya.",
+    length: 56,
+    height: 25,
     value: 12,
-    speed: 118,
+    speed: 122,
     pull: 0.55,
     tensionRate: 16,
     surgeEvery: [2.6, 4.2],
@@ -22,10 +24,12 @@ export const SPECIES_RAWA = {
   emas: {
     id: "emas",
     name: "Ikan Rawa Emas",
-    length: 84,
-    height: 38,
+    note: "tarikan kuat, 90 koin",
+    flavor: "Raja rawa bersisik emas, melawan seperti badai kecil.",
+    length: 88,
+    height: 40,
     value: 90,
-    speed: 72,
+    speed: 74,
     pull: 1.35,
     tensionRate: 30,
     surgeEvery: [1.7, 2.9],
@@ -40,10 +44,12 @@ export const SPECIES_RAWA = {
   belut: {
     id: "belut",
     name: "Belut Minyak",
-    length: 96,
-    height: 20,
+    note: "langka, minyak +15%",
+    flavor: "Belut hijau pembawa minyak, penyelamat lentera.",
+    length: 100,
+    height: 21,
     value: 40,
-    speed: 88,
+    speed: 90,
     pull: 0.9,
     tensionRate: 22,
     surgeEvery: [2.1, 3.4],
@@ -57,18 +63,30 @@ export const SPECIES_RAWA = {
   },
 };
 
+export const SPECIES_ORDER_RAWA = ["kecil", "emas", "belut"];
+
 export function pickSpeciesRawa(rngRawa, aliveRawa) {
   const rollRawa = rngRawa.next();
   let accRawa = 0;
-  const orderRawa = ["kecil", "emas", "belut"];
-  for (const idRawa of orderRawa) {
+  let pickedRawa = SPECIES_RAWA.kecil;
+  for (const idRawa of SPECIES_ORDER_RAWA) {
     accRawa += SPECIES_RAWA[idRawa].weight;
     const underCapRawa = aliveRawa.filter((fRawa) => fRawa.speciesId === idRawa).length < SPECIES_RAWA[idRawa].cap;
-    if (rollRawa <= accRawa && underCapRawa) return SPECIES_RAWA[idRawa];
+    if (rollRawa <= accRawa && underCapRawa && pickedRawa === SPECIES_RAWA.kecil) {
+      pickedRawa = SPECIES_RAWA[idRawa];
+    }
   }
-  return SPECIES_RAWA.kecil;
+  return pickedRawa;
 }
 
 export function speciesByIdRawa(idRawa) {
   return SPECIES_RAWA[idRawa];
+}
+
+export function totalLogValueRawa(logRawa) {
+  let totalRawa = 0;
+  for (const idRawa of SPECIES_ORDER_RAWA) {
+    totalRawa += logRawa[idRawa] * SPECIES_RAWA[idRawa].value;
+  }
+  return totalRawa;
 }

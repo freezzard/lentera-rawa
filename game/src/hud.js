@@ -1,6 +1,6 @@
 // HUD tebal terbaca thumbnail: minyak, skor, ketegangan, log tangkapan.
-import { RAWA_W, INK, tensionColor } from "./palette.js";
-import { SPECIES_RAWA } from "./species.js";
+import { RAWA_W, INK, tensionColor, oilStateLabelRawa } from "./palette.js";
+import { SPECIES_RAWA, SPECIES_ORDER_RAWA } from "./species.js";
 import { promptForModeRawa } from "./reeling.js";
 
 function plateRawa(ctxRawa, xRawa, yRawa, wRawa, hRawa) {
@@ -8,7 +8,7 @@ function plateRawa(ctxRawa, xRawa, yRawa, wRawa, hRawa) {
   ctxRawa.beginPath();
   ctxRawa.roundRect(xRawa, yRawa, wRawa, hRawa, 12);
   ctxRawa.fill();
-  ctxRawa.strokeStyle = "rgba(255,209,102,0.65)";
+  ctxRawa.strokeStyle = "rgba(255,209,102,0.7)";
   ctxRawa.lineWidth = 2;
   ctxRawa.stroke();
 }
@@ -23,18 +23,20 @@ export function drawHudRawa(ctxRawa, worldRawa) {
   if (worldRawa.bannerT > 0 && worldRawa.banner) drawBannerRawa(ctxRawa, worldRawa);
   if (worldRawa.mode === "bite") drawBiteMarkRawa(ctxRawa, worldRawa);
   if (worldRawa.mode === "over") drawOverPanelRawa(ctxRawa, worldRawa);
+  if (worldRawa.showHelp) drawHelpPanelRawa(ctxRawa);
+  if (worldRawa.paused) drawPausedRawa(ctxRawa);
 }
 
 function drawTitleRawa(ctxRawa) {
   ctxRawa.textAlign = "center";
-  ctxRawa.font = "900 40px Georgia, serif";
+  ctxRawa.font = "900 42px Georgia, serif";
   ctxRawa.fillStyle = "rgba(6,13,22,0.75)";
   ctxRawa.fillText("LENTERA RAWA", RAWA_W / 2 + 3, 53);
   ctxRawa.fillStyle = INK.lightCore;
   ctxRawa.fillText("LENTERA RAWA", RAWA_W / 2, 50);
   ctxRawa.font = "700 17px system-ui, sans-serif";
   ctxRawa.fillStyle = INK.hudText;
-  ctxRawa.fillText("minyak lentera = waktu + cahaya  ·  ikan hanya datang ke cahaya", RAWA_W / 2, 78);
+  ctxRawa.fillText("minyak = waktu + cahaya · ikan datang ke cahaya", RAWA_W / 2, 78);
 }
 
 function drawOilMeterRawa(ctxRawa, worldRawa) {
@@ -45,6 +47,9 @@ function drawOilMeterRawa(ctxRawa, worldRawa) {
   ctxRawa.font = "900 19px system-ui, sans-serif";
   ctxRawa.fillStyle = INK.hudText;
   ctxRawa.fillText("MINYAK LENTERA", xRawa, yRawa + 14);
+  ctxRawa.font = "700 15px system-ui, sans-serif";
+  ctxRawa.fillStyle = INK.hudDim;
+  ctxRawa.fillText(oilStateLabelRawa(worldRawa.oil), xRawa + 196, yRawa + 14);
   ctxRawa.fillStyle = "rgba(255,246,224,0.18)";
   ctxRawa.beginPath();
   ctxRawa.roundRect(xRawa, yRawa + 22, 220, 26, 8);
@@ -130,25 +135,24 @@ function drawCatchLogRawa(ctxRawa, worldRawa) {
   ctxRawa.font = "900 19px system-ui, sans-serif";
   ctxRawa.fillStyle = INK.lightCore;
   ctxRawa.fillText("LOG TANGKAPAN HARI INI", xRawa + 16, yRawa + 30);
-  const orderRawa = ["kecil", "emas", "belut"];
-  orderRawa.forEach((idRawa, idxRawa) => {
+  SPECIES_ORDER_RAWA.forEach((idRawa, idxRawa) => {
     const speciesRawa = SPECIES_RAWA[idRawa];
     const rowYRawa = yRawa + 62 + idxRawa * 32;
     ctxRawa.fillStyle = speciesRawa.body;
     ctxRawa.beginPath();
-    ctxRawa.ellipse(xRawa + 28, rowYRawa - 7, 15, 8, 0, 0, Math.PI * 2);
+    ctxRawa.ellipse(xRawa + 30, rowYRawa - 7, 15, 8, 0, 0, Math.PI * 2);
     ctxRawa.fill();
     ctxRawa.beginPath();
-    ctxRawa.moveTo(xRawa + 14, rowYRawa - 7);
-    ctxRawa.lineTo(xRawa + 4, rowRawa - 15);
-    ctxRawa.lineTo(xRawa + 4, rowYRawa + 1);
+    ctxRawa.moveTo(xRawa + 16, rowYRawa - 7);
+    ctxRawa.lineTo(xRawa + 5, rowYRawa - 15);
+    ctxRawa.lineTo(xRawa + 5, rowYRawa + 1);
     ctxRawa.closePath();
     ctxRawa.fill();
     ctxRawa.font = "800 19px system-ui, sans-serif";
     ctxRawa.fillStyle = INK.hudText;
-    ctxRawa.fillText(speciesRawa.name, xRawa + 54, rowYRawa);
+    ctxRawa.fillText(speciesRawa.name, xRawa + 56, rowYRawa);
     ctxRawa.textAlign = "right";
-    ctxRawa.fillText(`x${worldRawa.log[idRawa]}`, xRawa + 224, rowYRawa);
+    ctxRawa.fillText(`x${worldRawa.log[idRawa]}`, xRawa + 226, rowYRawa);
     ctxRawa.fillStyle = INK.coinGold;
     ctxRawa.fillText(`${worldRawa.log[idRawa] * speciesRawa.value}`, xRawa + wRawa - 16, rowYRawa);
     ctxRawa.textAlign = "left";
@@ -219,4 +223,32 @@ function drawOverPanelRawa(ctxRawa, worldRawa) {
   ctxRawa.font = "800 22px system-ui, sans-serif";
   ctxRawa.fillStyle = INK.hudText;
   ctxRawa.fillText("Tekan R untuk malam baru", 640, 452);
+}
+
+function drawHelpPanelRawa(ctxRawa) {
+  plateRawa(ctxRawa, 340, 150, 600, 330);
+  ctxRawa.textAlign = "center";
+  ctxRawa.font = "900 34px Georgia, serif";
+  ctxRawa.fillStyle = INK.lightCore;
+  ctxRawa.fillText("CARA MAIN", 640, 202);
+  ctxRawa.font = "700 22px system-ui, sans-serif";
+  ctxRawa.fillStyle = INK.hudText;
+  const linesRawa = [
+    "Mouse / panah: arahkan kail ke lingkaran cahaya",
+    "Klik / Spasi: lempar kail, lalu tekan saat GIGIT",
+    "TAHAN: menggulung ikan ke perahu",
+    "LEPAS: redakan senar saat ikan melawan",
+    "Senar 100% = putus. Belut minyak: minyak +15%",
+    "H bantuan · P jeda · R malam baru",
+  ];
+  linesRawa.forEach((lineRawa, idxRawa) => {
+    ctxRawa.fillText(lineRawa, 640, 252 + idxRawa * 38);
+  });
+}
+
+function drawPausedRawa(ctxRawa) {
+  ctxRawa.font = "900 40px system-ui, sans-serif";
+  ctxRawa.textAlign = "center";
+  ctxRawa.fillStyle = INK.hudText;
+  ctxRawa.fillText("JEDA — tekan P untuk lanjut", 640, 360);
 }
